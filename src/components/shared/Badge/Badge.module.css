@@ -1,0 +1,64 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: var(--line-height-tight);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Severity variants */
+.healthy {
+  background: var(--color-healthy-bg);
+  color: var(--color-healthy);
+  border-color: var(--color-healthy-border);
+}
+
+.healthy .dot {
+  background: var(--color-healthy);
+  animation: livePulse 2s ease-in-out infinite;
+}
+
+.warning {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+  border-color: var(--color-warning-border);
+}
+
+.warning .dot {
+  background: var(--color-warning);
+}
+
+.critical {
+  background: var(--color-critical-bg);
+  color: var(--color-critical);
+  border-color: var(--color-critical-border);
+}
+
+.critical .dot {
+  background: var(--color-critical);
+  animation: criticalPulse 1.5s ease-in-out infinite;
+}
+
+.info {
+  background: var(--color-info-bg);
+  color: var(--color-info);
+  border-color: var(--color-info-border);
+}
+
+.info .dot {
+  background: var(--color-info);
+}

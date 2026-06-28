@@ -1,0 +1,24 @@
+.tr {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  border-bottom: 1px solid var(--glass-border);
+  background: transparent;
+  cursor: default;
+  transition: all var(--transition-fast);
+}
+
+.paused {
+  cursor: pointer;
+}
+
+.paused:hover {
+  background: var(--color-bg-hover);
+}
+
+.selected {
+  background: var(--color-bg-active) !important;
+  border-left: 3px solid var(--color-accent-primary);
+  box-shadow: inset 0 0 12px rgba(64, 180, 166, 0.1);
+}

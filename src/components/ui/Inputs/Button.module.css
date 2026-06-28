@@ -1,0 +1,137 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-medium);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.button:disabled {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
+
+/* Sizes */
+.btn_sm {
+  padding: 0 var(--space-3);
+  height: 28px;
+  font-size: var(--font-size-xs);
+}
+
+.btn_md {
+  padding: 0 var(--space-4);
+  height: 36px;
+  font-size: var(--font-size-sm);
+}
+
+.btn_lg {
+  padding: 0 var(--space-6);
+  height: 44px;
+  font-size: var(--font-size-base);
+}
+
+/* Variants */
+.btn_primary {
+  background: var(--color-accent-primary);
+  color: white;
+  border-color: var(--color-accent-primary);
+}
+.btn_primary:hover:not(:disabled) {
+  background: var(--color-accent-primary-hover);
+  border-color: var(--color-accent-primary-hover);
+}
+
+.btn_secondary {
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}
+.btn_secondary:hover:not(:disabled) {
+  background: var(--color-bg-tertiary);
+  border-color: var(--color-border-hover);
+}
+
+.btn_outline {
+  background: transparent;
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}
+.btn_outline:hover:not(:disabled) {
+  background: var(--color-bg-secondary);
+  border-color: var(--color-border-hover);
+}
+
+.btn_ghost {
+  background: transparent;
+  color: var(--color-text-secondary);
+}
+.btn_ghost:hover:not(:disabled) {
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+}
+
+.btn_danger {
+  background: var(--color-critical);
+  color: white;
+  border-color: var(--color-critical);
+}
+.btn_danger:hover:not(:disabled) {
+  opacity: var(--opacity-hover);
+}
+
+/* Icons and Loading */
+.content {
+  display: flex;
+  align-items: center;
+}
+
+.iconLeft { margin-right: var(--space-2); display: flex; }
+.iconRight { margin-left: var(--space-2); display: flex; }
+
+.loading {
+  color: transparent !important;
+  position: relative;
+}
+
+.spinner {
+  position: absolute;
+  color: white; /* Depends on variant, usually white or text color. simplified here */
+  animation: spin 1s linear infinite;
+}
+.btn_secondary .spinner,
+.btn_outline .spinner,
+.btn_ghost .spinner {
+  color: var(--color-text-primary);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* IconButton specific */
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.iconButton:disabled {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
+
+.iconBtn_sm { width: 28px; height: 28px; }
+.iconBtn_md { width: 36px; height: 36px; }
+.iconBtn_lg { width: 44px; height: 44px; }

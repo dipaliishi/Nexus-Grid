@@ -1,0 +1,57 @@
+.indicator {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border: 1px solid transparent;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.running {
+  background: var(--color-healthy-bg);
+  color: var(--color-healthy);
+  border-color: var(--color-healthy-border);
+  animation: glowPulse 2s infinite alternate;
+}
+
+.running .dot {
+  background: var(--color-healthy);
+  animation: livePulse 2s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  from { box-shadow: 0 0 2px rgba(16, 185, 129, 0.2); }
+  to { box-shadow: 0 0 12px rgba(16, 185, 129, 0.5); }
+}
+
+.paused {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+  border-color: var(--color-warning-border);
+}
+
+.paused .dot {
+  background: var(--color-warning);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.idle, .stopped {
+  background: var(--color-bg-elevated);
+  color: var(--color-text-muted);
+  border-color: var(--color-border);
+}
+
+.idle .dot, .stopped .dot {
+  background: var(--color-text-muted);
+}

@@ -1,0 +1,95 @@
+.tableContainer {
+  background: var(--color-surface);
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.gridHeader {
+  display: flex;
+  flex-shrink: 0;
+  width: 100%;
+  min-width: 800px;
+  height: 40px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--glass-border);
+  z-index: var(--z-sticky);
+}
+
+.virtualScrollContainer {
+  flex: 1;
+  overflow: auto;
+  position: relative;
+  contain: strict;
+  will-change: transform;
+}
+
+.virtualScrollContainer::-webkit-scrollbar {
+  width: 6px;
+}
+.virtualScrollContainer::-webkit-scrollbar-track {
+  background: transparent;
+}
+.virtualScrollContainer::-webkit-scrollbar-thumb {
+  background: rgba(44, 42, 40, 0.15);
+  border-radius: 4px;
+}
+.virtualScrollContainer::-webkit-scrollbar-thumb:hover {
+  background: rgba(44, 42, 40, 0.25);
+}
+
+.virtualScrollInner {
+  position: relative;
+  width: 100%;
+}
+
+.virtualScrollContent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  will-change: transform;
+}
+
+.virtualRow {
+  width: 100%;
+  min-width: 800px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.emptyContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 200px;
+}
+
+.footer {
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--color-surface);
+  flex-shrink: 0;
+}
+
+.footerInfo {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+}
+
+.footerInfoHighlight {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+}

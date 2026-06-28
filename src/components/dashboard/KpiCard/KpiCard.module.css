@@ -1,0 +1,117 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  min-height: 150px;
+  padding: var(--space-5);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition-base);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-premium);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-4);
+}
+
+.label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.iconWrapper {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.value {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  line-height: var(--line-height-tight);
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.sparkline {
+  width: 100%;
+  height: 24px;
+  color: var(--color-border); /* Default inactive color */
+}
+
+.contextArea {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.delta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.trend_up { color: var(--color-healthy); }
+.trend_down { color: var(--color-critical); }
+.trend_neutral { color: var(--color-text-muted); }
+
+.subtext {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+/* Optional accents on hover based on color prop */
+.healthy:hover { border-color: var(--color-healthy-border); box-shadow: 0 8px 24px var(--color-healthy-bg); }
+.healthy:hover .value { color: var(--color-healthy); }
+.healthy:hover .sparkline { color: var(--color-healthy); }
+
+.critical:hover { border-color: var(--color-critical-border); box-shadow: 0 8px 24px var(--color-critical-bg); }
+.critical:hover .value { color: var(--color-critical); }
+.critical:hover .sparkline { color: var(--color-critical); }
+
+.warning:hover { border-color: var(--color-warning-border); box-shadow: 0 8px 24px var(--color-warning-bg); }
+.warning:hover .value { color: var(--color-warning); }
+.warning:hover .sparkline { color: var(--color-warning); }
+
+.info:hover { border-color: var(--color-info-border); box-shadow: 0 8px 24px var(--color-info-bg); }
+.info:hover .value { color: var(--color-info); }
+.info:hover .sparkline { color: var(--color-info); }
+
+.accent:hover { border-color: var(--color-accent-glow); box-shadow: 0 8px 24px var(--color-accent-glow); }
+.accent:hover .value { color: var(--color-accent-primary); }
+.accent:hover .sparkline { color: var(--color-accent-primary); }

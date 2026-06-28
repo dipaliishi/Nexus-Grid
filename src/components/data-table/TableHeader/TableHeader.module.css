@@ -1,0 +1,62 @@
+.thead {
+  position: relative;
+  width: 100%;
+  display: flex;
+  background: transparent;
+  z-index: var(--z-sticky);
+  height: 40px;
+}
+
+.headerCell {
+  padding: 0 var(--space-4);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  border-bottom: 1px solid transparent; /* Border handled by DataTable */
+  user-select: none;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.sortable {
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.sortable:hover {
+  color: var(--color-text-primary);
+  background: var(--color-bg-hover);
+}
+
+.headerContent {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.sortIcon {
+  font-size: 10px;
+  opacity: 0.4;
+  transition: opacity var(--transition-fast);
+}
+
+.sortActive {
+  opacity: 1;
+  color: var(--color-accent-primary);
+}
+
+.alignLeft { text-align: left; }
+.alignCenter { text-align: center; }
+.alignRight { text-align: right; }
+
+.alignRight .headerContent {
+  justify-content: flex-end;
+}
+
+.alignCenter .headerContent {
+  justify-content: center;
+}

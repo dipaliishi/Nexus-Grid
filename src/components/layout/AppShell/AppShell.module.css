@@ -1,0 +1,59 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  background: #EAE6DF; /* Premium darker outer shell background */
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  z-index: var(--z-base);
+}
+
+.mainCanvas {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--space-4) var(--space-4) var(--space-4); /* Add space on left side of main canvas to breathe */
+  overflow: hidden;
+}
+
+.innerSurface {
+  flex: 1;
+  background: #FFFFFF; /* Pure white inner content surface */
+  border-radius: var(--radius-2xl);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.02);
+  padding: var(--space-10);
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  position: relative;
+}
+
+@media (max-width: 1024px) {
+  .mainCanvas {
+    padding: var(--space-2) var(--space-2) 0 var(--space-2);
+  }
+  .innerSurface {
+    padding: var(--space-4);
+    gap: var(--space-4);
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .mainCanvas {
+    padding: 0;
+  }
+  .innerSurface {
+    padding: var(--space-3);
+    border-radius: 0;
+  }
+}
